@@ -7,7 +7,9 @@ description: 'Start work from a Linear or GitHub ticket. Use when the user says 
 
 The reference names the tracker: `ENG-123` or a linear.app link is Linear (MCP); `#123` or a github.com link is a GitHub issue (`gh`).
 
-No code gets written until the user has confirmed an implementation plan. The goal is full confidence in the direction before work starts, even when the user said "full stop".
+No code gets written until the user has confirmed an implementation plan. The goal is full confidence in the direction before work starts.
+
+When the user said "full stop", skip the grilling: draft the plan in step 3, decide its open calls yourself, and list them in `full-stop`'s report.
 
 1. **Read all of it**: description, comments, linked issues and PRs, and attached screenshots (Linear's `extract_images`). Comments often change the ask.
 2. **Investigate** until you could implement it: read the code the change touches, the patterns and helpers it should reuse, the tests that cover it, and the history behind it (`git log -S`, linked PRs). Reproduce a bug before planning its fix. Facts are your job; dispatch subagents for broad sweeps.
