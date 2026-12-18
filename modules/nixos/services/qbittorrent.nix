@@ -18,7 +18,13 @@ in
     lib.mkEnableOption "the Proton port forward nixarr does not do";
 
   config = lib.mkIf cfg.enable {
-    systemd.services.qbittorrent.serviceConfig.UMask = "0002";
+    systemd.services.qbittorrent.serviceConfig = {
+      UMask = "0002";
+      # A switch that restarts nscd briefly removes /run/nscd, which the VPN
+      # confinement makes inaccessible, and namespace setup then fails
+      Restart = "on-failure";
+      RestartSec = "5s";
+    };
 
     # Proton hands out a forwarded port on a 60 second lease, so the port is not
     # known at build time and has to be renewed
