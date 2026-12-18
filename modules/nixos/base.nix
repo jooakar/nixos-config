@@ -42,11 +42,15 @@ in
       "nix-command"
     ];
     nix.settings.trusted-users = [ username ];
+    # Garbage collect during a build once the disk runs low, which the weekly
+    # run alone did not prevent on the vps
+    nix.settings.min-free = 2 * 1024 * 1024 * 1024;
+    nix.settings.max-free = 6 * 1024 * 1024 * 1024;
     nix.optimise.automatic = true;
     nix.gc = {
       automatic = true;
       dates = "weekly";
-      options = "--delete-older-than 14d";
+      options = "--delete-older-than 7d";
     };
     system.stateVersion = "26.11";
     system.autoUpgrade = {
