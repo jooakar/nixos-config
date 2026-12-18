@@ -33,6 +33,7 @@ let
   vpsEnv = [
     "ghcr" # GHCR_USERNAME / GHCR_TOKEN, read:packages is enough
     "grafana" # GF_SECURITY_ADMIN_USER / GF_SECURITY_ADMIN_PASSWORD
+    "telegram" # TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID for gatus alerts
     # Per-application. DB_PASSWORD is what postgres.nix creates a role with
     "hundred"
   ];

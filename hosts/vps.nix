@@ -15,6 +15,7 @@
     monitoring.enable = true;
     node-exporter.enable = true;
     deploy.enable = true;
+    gatus.enable = true;
   };
 
   joona.apps.hundred.enable = true;

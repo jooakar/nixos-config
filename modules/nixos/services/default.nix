@@ -5,6 +5,7 @@
     ./copyparty.nix
     ./ddns.nix
     ./deploy.nix
+    ./gatus.nix
     ./headscale.nix
     ./jellyfin.nix
     ./monitoring.nix
